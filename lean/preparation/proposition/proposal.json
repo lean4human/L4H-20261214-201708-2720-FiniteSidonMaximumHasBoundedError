@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The interval $\\{1,\\ldots,N\\}$ includes both endpoints.",
+      "id": "interval",
+      "lean_fragment": "Finset.Icc 1 N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $A$ of integers is a Sidon set if the sums $a+b$ over pairs $a,b\\in A$ with $a\\le b$ are pairwise distinct. This includes pairs with $a=b$.",
+      "id": "sidon-pairs",
+      "lean_fragment": "∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, let $h(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$.",
+      "id": "finite-maximum",
+      "lean_fragment": "((Finset.Icc 1 N).powerset.filter (fun A : Finset ℕ =>\n    ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real $C\\ge0$ and a positive integer $N_0$",
+      "id": "witnesses",
+      "lean_fragment": "∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every integer $N$ satisfying $N\\ge N_0$,",
+      "id": "eventual-endpoints",
+      "lean_fragment": "∀ N : ℕ, N₀ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C?\n$$",
+      "id": "absolute-error",
+      "lean_fragment": "|(h N : ℝ) - Real.sqrt (N : ℝ)| ≤ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, does $h(N)=\\sqrt N+O(1)$ as $N\\to\\infty$?",
+      "id": "big-o",
+      "lean_fragment": "∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n  |(h N : ℝ) - Real.sqrt (N : ℝ)| ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09d5c01a42917dee491a71cb264173442b073859",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target enumerates all finite subsets of the interval, checks uniqueness of unordered sums with repetition, and expresses the conjecture with one absolute-error bound on a tail of the natural numbers.",
+      "credit": "Paul Erdős printed the bounded-error suggestion in 1961 and credited Pál Turán jointly in 1972 and 1989. Erdős and Turán gave the classical upper estimate, and Singer proved a lower bound at infinitely many endpoints.",
+      "motivation": "The largest Sidon subset of the first N positive integers has size asymptotic to the square root of N. The conjecture asks whether the difference stays within a fixed distance of zero at every sufficiently large endpoint.",
+      "statement": "For each positive integer $N$, let $h(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$. Do there exist a real $C\\ge0$ and a positive integer $N_0$ such that for every integer $N$ satisfying $N\\ge N_0$,\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C?\n$$\nIn other words, does $h(N)=\\sqrt N+O(1)$ as $N\\to\\infty$?",
+      "title": "Bounded error for the maximum size of a finite Sidon set (Erdős Problem 30)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题枚举区间的有限子集，检查允许重复加数的无序和是否唯一，再用一个绝对值不等式表述充分大端点上的统一常数误差。",
+      "credit": "保罗·埃尔德什于 1961 年刊出常数误差猜想，并在 1972 年和 1989 年将它归于自己与帕尔·图兰。两人给出了经典上界，辛格给出了在无穷多个端点成立的下界。",
+      "motivation": "前 N 个正整数中的西东子集能达到的最大基数渐近于 N 的平方根。猜想问的是，从某个端点开始，能否用同一个常数控制最大基数上下偏离平方根的幅度。",
+      "statement": "对每个正整数 $N$，令 $h(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东子集所能达到的最大基数。是否存在实数 $C\\ge0$ 和正整数 $N_0$，使每个满足 $N\\ge N_0$ 的整数 $N$ 都有\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C?\n$$\n也就是说，当 $N\\to\\infty$ 时，是否有 $h(N)=\\sqrt N+O(1)$？",
+      "title": "有限西东集的最大基数与平方根之差是否有界（埃尔德什第 30 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201708-2720-FiniteSidonMaximumHasBoundedError",
+  "review_scope": {
+    "boundary_cases": "端点为一时最大基数为一，Lean 也定义了零端点的空区间。把阈值提高到一或吸收有限个正端点的误差都保留常数阶断言。",
+    "correspondence": {
+      "conclusion": "同一个有限实常数同时约束最大基数高于和低于端点平方根的误差。",
+      "correspondence": "自然数中的加法等式与这些非负整数在整数中的加法等式相同。按大小排序使无序数对有唯一代表，有限最大值代入实数差后取绝对值，恰好给出原文常数阶误差。",
+      "definitions": "把递增的正整数序列看成有限集，通过允许重复的无序数对定义西东性质。Lean 在闭区间的幂集中逐一过滤并取基数最大值。",
+      "hypotheses": "候选集合的元素都在一至端点的闭区间中。误差界为非负实数，阈值为正自然数，端点在阈值之后逐一量化。",
+      "reviewer": "site-review-Vnk-Cpkt_nKJbYz04aFxYeZW92eS0gt0x0HMeo1vLqw",
+      "scope": "本记录对应 1961 年提出的双向常数误差猜想。1972 年和 1989 年的极值写法各与标准计数相差至多一，常数误差在这些写法之间双向传递。",
+      "source_statement": "1961 年印本第 226 页第 10 题先定义 f(n)，在式 I.10.2 的无穷多端点下界后紧接着提出 f(n) 等于平方根加常数误差。1972 年第 82 页第二节式（4）明示共同归功。"
+    },
+    "dependencies": "冻结文件以 Mathlib 提供的有限闭区间、幂集、筛选、基数上确界及实平方根表述目标。固定 Formal Conjectures 的声明用于语义对照，题仓 CI 负责正式验收。",
+    "domains": "有限集合的成员和基数取自然数，误差和平方根在实数中计算。阈值至少为一，所以中文与英文中的整数端点均为正整数。",
+    "nonvacuity": "空集总通过筛选，正端点还允许单元素集合。任意有限阈值以后都有无穷多个自然数端点，全称条件约束整个尾部。",
+    "preparer": "site-publication-09d5c01a42917dee491a71cb264173442b073859",
+    "reviewer": "site-review-Vnk-Cpkt_nKJbYz04aFxYeZW92eS0gt0x0HMeo1vLqw",
+    "source_sha256": "63a1c4bd537837be6de9539346d110b9b78271a523336925c3fd846fc8650046",
+    "target_digest": "a2df7367407752f25044319fecdcb44504067a5487aedee1e7f06425f1c01194"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Pál Turán"
+    ],
+    "locator": "Part I, item 10, printed page 226 (PDF page 6), the sentence after equation I.10.2.",
+    "path": "README.md",
+    "prior_credit": "Erdős printed the bounded-error suggestion in 1961. His later accounts explicitly credit Turán jointly for this conjecture. Erdős and Turán established the classical upper estimate with a quarter-power error. The Formal Conjectures authors record the bounded-error statement as a variant.",
+    "revision": "09d5c01a42917dee491a71cb264173442b073859",
+    "sha256": "63a1c4bd537837be6de9539346d110b9b78271a523336925c3fd846fc8650046"
+  },
+  "source_digest": "63a1c4bd537837be6de9539346d110b9b78271a523336925c3fd846fc8650046",
+  "sources": {
+    "README.md": {
+      "sha256": "63a1c4bd537837be6de9539346d110b9b78271a523336925c3fd846fc8650046"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun A : Finset ℕ =>\n    ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card\n∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n  |(h N : ℝ) - Real.sqrt (N : ℝ)| ≤ C\n)\n",
+    "state": "preparing",
+    "target_digest": "a2df7367407752f25044319fecdcb44504067a5487aedee1e7f06425f1c01194"
+  },
+  "target_id": "proposition"
+}
