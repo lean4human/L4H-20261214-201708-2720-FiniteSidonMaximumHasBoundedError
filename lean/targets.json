@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201708-2720-FiniteSidonMaximumHasBoundedError",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2df7367407752f25044319fecdcb44504067a5487aedee1e7f06425f1c01194",
+      "source": {
+        "revision": "c41875768bedf874a35a14614120126b7a498f93",
+        "path": "README.md",
+        "sha256": "e1222fbf33d068bfe7bec4ad268fba9a1b28e65d68453538371eb2e8870748a2",
+        "authors": [
+          "Paul Erdős",
+          "Pál Turán"
+        ],
+        "locator": "Part I, item 10, printed page 226 (PDF page 6), the sentence after equation I.10.2.",
+        "prior_credit": "Erdős printed the bounded-error suggestion in 1961. His later accounts explicitly credit Turán jointly for this conjecture. Erdős and Turán established the classical upper estimate with a quarter-power error. The Formal Conjectures authors record the bounded-error statement as a variant."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $h(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$. Do there exist a real $C\\ge0$ and a positive integer $N_0$ such that for every integer $N$ satisfying $N\\ge N_0$,\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C?\n$$\nIn other words, does $h(N)=\\sqrt N+O(1)$ as $N\\to\\infty$?",
+          "title": "Bounded error for the maximum size of a finite Sidon set (Erdős Problem 30)",
+          "value": "This asks for one constant that controls the deviations in both directions at all sufficiently large endpoints."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $h(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东子集所能达到的最大基数。是否存在实数 $C\\ge0$ 和正整数 $N_0$，使每个满足 $N\\ge N_0$ 的整数 $N$ 都有\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C?\n$$\n也就是说，当 $N\\to\\infty$ 时，是否有 $h(N)=\\sqrt N+O(1)$？",
+          "title": "有限西东集的最大基数与平方根之差是否有界（埃尔德什第 30 题）",
+          "value": "该猜想要求同一个常数在所有充分大的端点处同时控制极值偏高和偏低的幅度。"
+        }
+      }
+    }
+  }
 }
